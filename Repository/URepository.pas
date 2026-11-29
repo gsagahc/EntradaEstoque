@@ -67,9 +67,9 @@ begin
     IBQueryResult.Database:=Self.Database;
     IBQueryResult.SQL.Clear;
     if sText<> EmptyStr then
-      IBQueryResult.SQL.Add('SELECT * FROM '+sTable+ ' WHERE '+sField+' '+sText )
+      IBQueryResult.SQL.Add('SELECT * FROM '+sTable+ ' WHERE '+sField+' '+sText+ ' AND '+sField+ ' NOT LIKE ''%CADAR%'''  )
     else
-      IBQueryResult.SQL.Add('SELECT * FROM '+sTable);
+      IBQueryResult.SQL.Add('SELECT * FROM '+sTable +' WHERE TBPRD_NOME NOT LIKE ''%CADAR%''' );
     IBQueryResult.Open;
 
     Result:=IBQueryResult;
