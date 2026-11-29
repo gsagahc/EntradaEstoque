@@ -46,10 +46,11 @@ object FormEntradas: TFormEntradas
           Expanded = False
           FieldName = ' NOME'
           Title.Caption = 'Produto'
-          Width = 504
+          Width = 450
           Visible = True
         end
         item
+          Alignment = taCenter
           Expanded = False
           FieldName = 'DATA'
           Title.Caption = 'Data'
@@ -57,6 +58,7 @@ object FormEntradas: TFormEntradas
           Visible = True
         end
         item
+          Alignment = taCenter
           Expanded = False
           FieldName = 'QUANTIDADE'
           Title.Caption = 'Quantidade Produzida'
@@ -97,6 +99,7 @@ object FormEntradas: TFormEntradas
       ImageIndex = 7
       Images = PngImageListBotoes
       TabOrder = 1
+      OnClick = ButtonSalvarClick
     end
     object ButtonRemover: TButton
       Left = 112
@@ -109,7 +112,7 @@ object FormEntradas: TFormEntradas
       TabOrder = 2
     end
     object Buttonfechar: TButton
-      Left = 253
+      Left = 206
       Top = 17
       Width = 41
       Height = 42
@@ -118,16 +121,6 @@ object FormEntradas: TFormEntradas
       Images = PngImageListBotoes
       TabOrder = 3
       OnClick = ButtonfecharClick
-    end
-    object Button1: TButton
-      Left = 206
-      Top = 17
-      Width = 41
-      Height = 42
-      ImageAlignment = iaCenter
-      ImageIndex = 8
-      Images = PngImageListBotoes
-      TabOrder = 4
     end
   end
   object DSEntradas: TDataSource

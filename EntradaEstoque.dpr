@@ -8,7 +8,8 @@ uses
   uMensagens in 'GUI\uMensagens.pas' {frmMensagens},
   UBuscarPadrao in 'GUI\UBuscarPadrao.pas' {FrmBuscarPrd},
   UBuscarProdutos in 'GUI\UBuscarProdutos.pas' {FrmBuscarProdutos},
-  UQuantidade in 'GUI\UQuantidade.pas' {FrmQuantidade};
+  UQuantidade in 'GUI\UQuantidade.pas' {FrmQuantidade},
+  UImpressaoEntradas in 'GUI\UImpressaoEntradas.pas' {ImpressaoEntrada};
 
 {$R *.res}
 

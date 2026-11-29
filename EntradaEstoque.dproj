@@ -148,6 +148,10 @@
             <Form>FrmQuantidade</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="GUI\UImpressaoEntradas.pas">
+            <Form>ImpressaoEntrada</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

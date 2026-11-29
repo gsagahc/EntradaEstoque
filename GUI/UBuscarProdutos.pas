@@ -11,6 +11,7 @@ type
   TFrmBuscarProdutos = class(TFrmBuscarPrd)
     procedure ButtonBuscarClick(Sender: TObject);
     procedure ButtonVoltarClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
   private
     { Private declarations }
   public
@@ -44,6 +45,12 @@ begin
   inherited;
   Close;
 
+end;
+
+procedure TFrmBuscarProdutos.FormShow(Sender: TObject);
+begin
+  inherited;
+  EditNome.SetFocus;
 end;
 
 end.

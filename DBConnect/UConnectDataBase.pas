@@ -10,12 +10,13 @@ Type
     DefaultTRansaction:TIBTransaction;
 
     procedure ConnectDataBase(sCaminho:string);
-    procedure StartTrasaction;
+
   end;
 
 implementation
  Uses UTextFile, uMensagens;
 { TConnectDataBase }
+
 
 procedure TConnectDataBase.ConnectDataBase(sCaminho:string);
 var sConfig:TTextFile;
@@ -38,11 +39,5 @@ begin
   end;
 end;
 
-
-procedure TConnectDataBase.StartTrasaction;
-begin
-  if Assigned(DbMain) then
-    DbMain.DefaultTransaction.StartTransaction;
-end;
 
 end.

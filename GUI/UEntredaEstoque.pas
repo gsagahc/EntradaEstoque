@@ -25,11 +25,11 @@ type
     CDSEntradasDATA: TDateField;
     PngImageListBotoes: TPngImageList;
     Buttonfechar: TButton;
-    Button1: TButton;
     CDSEntradasIDPRODUTO: TIntegerField;
     procedure FormCreate(Sender: TObject);
     procedure ButtonAdicionarClick(Sender: TObject);
     procedure ButtonfecharClick(Sender: TObject);
+    procedure ButtonSalvarClick(Sender: TObject);
   private
     sCaminho:String;
     Conexao:TConnectDataBase;
@@ -45,7 +45,8 @@ implementation
 Uses UBuscarProdutos,
 UFacadeProducts,
 uQuantidade,
-uFacadeEstoque;
+uFacadeEstoque,
+UMensagens, UImpressaoEntradas;
 {$R *.dfm}
 
 procedure TFormEntradas.ButtonAdicionarClick(Sender: TObject);
@@ -65,7 +66,7 @@ begin
     FreeAndNil(FrmQuantidade);
     if Quantidade> 0 then
     begin
-      CDSEntradas.Insert;
+      CDSEntradas.Append;
       CDSEntradasIDPRODUTO.AsInteger   := FrmBuscarProdutos.IdItem;
       CDSEntradasNOME.AsString         := FrmBuscarProdutos.NomeItem;
       CDSEntradasDATA.AsString         := FormatDateTime('DD/MM/YYYY', NOW());
@@ -81,6 +82,42 @@ end;
 procedure TFormEntradas.ButtonfecharClick(Sender: TObject);
 begin
   Application.Terminate;
+end;
+
+procedure TFormEntradas.ButtonSalvarClick(Sender: TObject);
+var FacadeEstoque:TFacadeEstoque;
+begin
+  try
+    CDSEntradas.DisableControls;
+    CDSEntradas.First;
+
+    while not CDSEntradas.eof do
+    begin
+      FacadeEstoque.atualizaEstoque(CDSEntradasIDPRODUTO.AsInteger,
+                                    CDSEntradasESTOQUEATUAL.AsInteger);
+      FacadeEstoque.insereMovimentacaoEstoque('E',CDSEntradasIDPRODUTO.AsInteger,
+                                              CDSEntradasQUANTIDADE.AsInteger ,
+                                              CDSEntradasESTOQUEANT.AsInteger,
+                                              CDSEntradasESTOQUEATUAL.AsInteger);
+     
+      CDSEntradas.next;
+    end;
+  finally
+    CDSEntradas.EnableControls;
+    if (tFrmMensagens.Mensagem('Deseja imprimir entrada','Q',[mbSim, mbNao])) then
+    begin
+      Application.CreateForm(TImpressaoEntrada,ImpressaoEntrada);
+      ImpressaoEntrada.RLReport1.PreviewModal;
+      ImpressaoEntrada.Free;
+    end;
+
+    CDSEntradas.Close;
+    CDSEntradas. CreateDataSet;
+
+
+    tFrmMensagens.Mensagem('Estoque inserido com sucesso!','I',[mbOK]);
+  end;
+
 end;
 
 procedure TFormEntradas.FormCreate(Sender: TObject);
