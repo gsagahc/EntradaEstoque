@@ -110,6 +110,7 @@ object FormEntradas: TFormEntradas
       ImageIndex = 2
       Images = PngImageListBotoes
       TabOrder = 2
+      OnClick = ButtonRemoverClick
     end
     object Buttonfechar: TButton
       Left = 206

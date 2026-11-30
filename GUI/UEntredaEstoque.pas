@@ -30,6 +30,7 @@ type
     procedure ButtonAdicionarClick(Sender: TObject);
     procedure ButtonfecharClick(Sender: TObject);
     procedure ButtonSalvarClick(Sender: TObject);
+    procedure ButtonRemoverClick(Sender: TObject);
   private
     sCaminho:String;
     Conexao:TConnectDataBase;
@@ -46,7 +47,9 @@ Uses UBuscarProdutos,
 UFacadeProducts,
 uQuantidade,
 uFacadeEstoque,
-UMensagens, UImpressaoEntradas;
+UMensagens,
+UImpressaoEntradas,
+MidasLib;
 {$R *.dfm}
 
 procedure TFormEntradas.ButtonAdicionarClick(Sender: TObject);
@@ -84,38 +87,52 @@ begin
   Application.Terminate;
 end;
 
+procedure TFormEntradas.ButtonRemoverClick(Sender: TObject);
+begin
+  if Not CDSEntradas.IsEmpty then
+  begin
+    if (tFrmMensagens.Mensagem('Deseja remover o item: '+CDSEntradasNOME.AsString,'Q',[mbSim, mbNao])) then
+    begin
+      CDSEntradas.Delete;
+    end;
+  end;
+end;
+
 procedure TFormEntradas.ButtonSalvarClick(Sender: TObject);
 var FacadeEstoque:TFacadeEstoque;
 begin
-  try
-    CDSEntradas.DisableControls;
-    CDSEntradas.First;
+  if not CDSEntradas.IsEmpty then
+  begin
+    try
+      CDSEntradas.DisableControls;
+      CDSEntradas.First;
 
-    while not CDSEntradas.eof do
-    begin
-      FacadeEstoque.atualizaEstoque(CDSEntradasIDPRODUTO.AsInteger,
-                                    CDSEntradasESTOQUEATUAL.AsInteger);
-      FacadeEstoque.insereMovimentacaoEstoque('E',CDSEntradasIDPRODUTO.AsInteger,
-                                              CDSEntradasQUANTIDADE.AsInteger ,
-                                              CDSEntradasESTOQUEANT.AsInteger,
-                                              CDSEntradasESTOQUEATUAL.AsInteger);
+      while not CDSEntradas.eof do
+      begin
+        FacadeEstoque.atualizaEstoque(CDSEntradasIDPRODUTO.AsInteger,
+                                      CDSEntradasESTOQUEATUAL.AsInteger);
+        FacadeEstoque.insereMovimentacaoEstoque('E',CDSEntradasIDPRODUTO.AsInteger,
+                                                CDSEntradasQUANTIDADE.AsInteger ,
+                                                CDSEntradasESTOQUEANT.AsInteger,
+                                                CDSEntradasESTOQUEATUAL.AsInteger);
      
-      CDSEntradas.next;
+        CDSEntradas.next;
+      end;
+    finally
+      CDSEntradas.EnableControls;
+      if (tFrmMensagens.Mensagem('Deseja imprimir entrada','Q',[mbSim, mbNao])) then
+      begin
+        Application.CreateForm(TImpressaoEntrada,ImpressaoEntrada);
+        ImpressaoEntrada.RLReport1.PreviewModal;
+        ImpressaoEntrada.Free;
+      end;
+
+      CDSEntradas.Close;
+      CDSEntradas. CreateDataSet;
+
+
+      tFrmMensagens.Mensagem('Estoque inserido com sucesso!','I',[mbOK]);
     end;
-  finally
-    CDSEntradas.EnableControls;
-    if (tFrmMensagens.Mensagem('Deseja imprimir entrada','Q',[mbSim, mbNao])) then
-    begin
-      Application.CreateForm(TImpressaoEntrada,ImpressaoEntrada);
-      ImpressaoEntrada.RLReport1.PreviewModal;
-      ImpressaoEntrada.Free;
-    end;
-
-    CDSEntradas.Close;
-    CDSEntradas. CreateDataSet;
-
-
-    tFrmMensagens.Mensagem('Estoque inserido com sucesso!','I',[mbOK]);
   end;
 
 end;
